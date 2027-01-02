@@ -1,0 +1,198 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "KanitLocal";
+      src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "KanitLocal";
+      src: url("assets/fonts/Kanit-Bold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #1e2640 0%, #0b0e17 72%);
+      overflow: hidden;
+      font-family: "KanitLocal", sans-serif;
+    }
+    .grid-floor {
+      position: absolute;
+      left: -100px;
+      right: -100px;
+      bottom: -80px;
+      height: 620px;
+      background-image:
+        linear-gradient(to right, rgba(255, 212, 0, 0.14) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255, 212, 0, 0.14) 2px, transparent 2px);
+      background-size: 90px 90px;
+      transform: perspective(600px) rotateX(58deg);
+      transform-origin: center top;
+      opacity: 0.7;
+    }
+    .hook-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .hook-title-wrap {
+      position: absolute;
+      top: 295px;
+      left: 70px;
+      right: 70px;
+      text-align: center;
+      z-index: 20;
+    }
+    .hook-badge {
+      display: inline-block;
+      background: #ff3b4e;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 800;
+      padding: 6px 26px;
+      border-radius: 12px;
+      letter-spacing: 2px;
+      box-shadow: 0 0 28px rgba(255, 59, 78, 0.65);
+      margin-bottom: 12px;
+    }
+    .hook-title {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 8px 0 #090b12, 0 0 36px rgba(255, 212, 0, 0.55);
+      margin: 0;
+    }
+    .hook-accent {
+      color: #ffd400;
+    }
+    .principal-wrap {
+      position: absolute;
+      left: 50%;
+      top: 520px;
+      width: 520px;
+      height: 580px;
+      margin-left: -260px;
+      z-index: 10;
+    }
+    .spark {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #ffd400;
+      border-radius: 3px;
+      box-shadow: 0 0 18px #ffd400;
+    }
+    .alert-ring {
+      position: absolute;
+      left: 50%;
+      top: 760px;
+      width: 560px;
+      height: 560px;
+      margin-left: -280px;
+      margin-top: -280px;
+      border: 8px solid rgba(255, 59, 78, 0.7);
+      border-radius: 50%;
+      z-index: 5;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.68) 100%);
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-stage" class="hook-stage" data-layout-allow-overflow>
+      <div id="hook-grid" class="grid-floor" data-layout-ignore></div>
+      <div id="hook-ring" class="alert-ring" data-layout-ignore></div>
+
+      <!-- Sparks -->
+      <div id="hook-sp1" class="spark" style="left:160px;top:620px;" data-layout-ignore></div>
+      <div id="hook-sp2" class="spark" style="left:880px;top:590px;background:#ff3b4e;" data-layout-ignore></div>
+      <div id="hook-sp3" class="spark" style="left:210px;top:880px;width:12px;height:12px;" data-layout-ignore></div>
+      <div id="hook-sp4" class="spark" style="left:840px;top:920px;width:18px;height:18px;" data-layout-ignore></div>
+      <div id="hook-sp5" class="spark" style="left:520px;top:490px;width:14px;height:14px;background:#ff3b4e;" data-layout-ignore></div>
+
+      <!-- Hook Title -->
+      <div id="hook-title-wrap" class="hook-title-wrap">
+        <div id="hook-badge" class="hook-badge">EP.1 · แก๊งห้องบ๊วย</div>
+        <h1 id="hook-headline" class="hook-title">ซวยแล้ว!<br><span class="hook-accent">ผอ.ตรวจกระเป๋า</span></h1>
+      </div>
+
+      <!-- Principal Steel (Roblox 2.5D Blocky Character) -->
+      <div id="hook-principal" class="principal-wrap" data-layout-ignore>
+        <svg viewBox="0 0 400 440" width="100%" height="100%">
+          <!-- Shoulders / Torso (Broad black suit) -->
+          <rect x="65" y="190" width="270" height="220" rx="18" fill="#141824" stroke="#000" stroke-width="6"/>
+          <rect x="75" y="198" width="250" height="22" rx="8" fill="#232a3e" opacity="0.65"/>
+          <!-- White shirt V -->
+          <polygon points="165,190 235,190 200,295" fill="#f3f4f6"/>
+          <!-- Red Tie -->
+          <polygon points="190,196 210,196 218,315 200,342 182,315" fill="#ff3b4e" stroke="#7f1d1d" stroke-width="3"/>
+          <!-- Suit lapels -->
+          <polygon points="145,190 198,300 165,305 120,190" fill="#1f2937" stroke="#090d16" stroke-width="3"/>
+          <polygon points="255,190 202,300 235,305 280,190" fill="#1f2937" stroke="#090d16" stroke-width="3"/>
+          <!-- Arms -->
+          <rect x="14" y="196" width="52" height="175" rx="14" fill="#111827" stroke="#000" stroke-width="5"/>
+          <rect x="334" y="196" width="52" height="175" rx="14" fill="#111827" stroke="#000" stroke-width="5"/>
+          <rect x="18" y="346" width="44" height="32" rx="8" fill="#e5b887" stroke="#000" stroke-width="4"/>
+          <rect x="338" y="346" width="44" height="32" rx="8" fill="#e5b887" stroke="#000" stroke-width="4"/>
+          <!-- Head (Blocky Roblox) -->
+          <g id="hook-p-head">
+            <rect x="115" y="30" width="170" height="158" rx="34" fill="#e5b887" stroke="#000" stroke-width="6"/>
+            <rect x="128" y="42" width="144" height="24" rx="12" fill="#f6d5ae" opacity="0.5"/>
+            <!-- Stern Hair -->
+            <path d="M112,78 Q114,22 200,22 Q286,22 288,78 L272,66 L248,76 L220,62 L185,74 L152,62 Z" fill="#1f2937" stroke="#000" stroke-width="5"/>
+            <!-- Angry Brows -->
+            <rect x="136" y="84" width="54" height="12" rx="4" fill="#111" transform="rotate(14 163 90)"/>
+            <rect x="210" y="84" width="54" height="12" rx="4" fill="#111" transform="rotate(-14 237 90)"/>
+            <!-- Glasses -->
+            <rect x="130" y="98" width="62" height="38" rx="8" fill="#0b1220" stroke="#ffd400" stroke-width="5"/>
+            <rect x="208" y="98" width="62" height="38" rx="8" fill="#0b1220" stroke="#ffd400" stroke-width="5"/>
+            <rect x="192" y="112" width="16" height="8" fill="#ffd400"/>
+            <!-- Glasses glint -->
+            <polygon id="hook-glint-l" points="140,103 158,103 142,131 134,131" fill="#38bdf8" opacity="0.9"/>
+            <polygon id="hook-glint-r" points="218,103 236,103 220,131 212,131" fill="#38bdf8" opacity="0.9"/>
+            <!-- Stern mouth -->
+            <rect x="168" y="152" width="64" height="10" rx="5" fill="#111827"/>
+          </g>
+        </svg>
+      </div>
+      <div class="vignette" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already shows title and principal for instant thumbnail/hook
+    tl.fromTo("#hook-stage", { scale: 1.18 }, { scale: 1.0, duration: 0.45, ease: "power4.out" }, 0);
+    tl.fromTo("#hook-principal", { y: 40, scale: 0.92 }, { y: 0, scale: 1.06, duration: 0.55, ease: "back.out(1.7)" }, 0);
+    tl.fromTo("#hook-title-wrap", { scale: 0.85, y: -20 }, { scale: 1, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0);
+    // Shake punch on impact
+    tl.to("#hook-stage", { x: -16, y: 10, duration: 0.06 }, 0.36);
+    tl.to("#hook-stage", { x: 14, y: -8, duration: 0.06 }, 0.42);
+    tl.to("#hook-stage", { x: -8, y: 6, duration: 0.06 }, 0.48);
+    tl.to("#hook-stage", { x: 0, y: 0, duration: 0.08 }, 0.54);
+    // Expanding alert ring pulses
+    tl.fromTo("#hook-ring", { scale: 0.55, opacity: 0.95 }, { scale: 1.55, opacity: 0, duration: 1.2, ease: "power2.out" }, 0.25);
+    tl.fromTo("#hook-ring", { scale: 0.55, opacity: 0.85 }, { scale: 1.75, opacity: 0, duration: 1.4, ease: "power2.out", immediateRender: false }, 1.65);
+    // Glasses glint sweep + glowing pulse
+    tl.fromTo("#hook-glint-l", { opacity: 0.3 }, { opacity: 1, duration: 0.25, yoyo: true, repeat: 5 }, 0.2);
+    tl.fromTo("#hook-glint-r", { opacity: 0.3 }, { opacity: 1, duration: 0.25, yoyo: true, repeat: 5 }, 0.28);
+    // Continuous idle breath & subtle slow zoom to keep motion alive
+    tl.to("#hook-principal", { y: -14, duration: 1.8, ease: "sine.inOut" }, 0.55);
+    tl.to("#hook-principal", { y: 8, scale: 1.12, duration: 1.9, ease: "sine.inOut" }, 2.35);
+    // Grid scroll
+    tl.fromTo("#hook-grid", { y: 0 }, { y: 90, duration: 4.35, ease: "none" }, 0);
+    // Floating sparks
+    tl.fromTo("#hook-sp1", { y: 0, opacity: 1 }, { y: -180, opacity: 0.2, rotation: 90, duration: 4.2, ease: "none" }, 0);
+    tl.fromTo("#hook-sp2", { y: 0, opacity: 1 }, { y: -210, opacity: 0.15, rotation: -120, duration: 4.2, ease: "none" }, 0);
+    tl.fromTo("#hook-sp3", { y: 0, opacity: 0.8 }, { y: -140, opacity: 0.1, rotation: 180, duration: 4.2, ease: "none" }, 0);
+    tl.fromTo("#hook-sp4", { y: 0, opacity: 0.9 }, { y: -170, opacity: 0.15, rotation: -90, duration: 4.2, ease: "none" }, 0);
+    tl.fromTo("#hook-sp5", { y: 0, opacity: 0.85 }, { y: -120, opacity: 0.1, rotation: 140, duration: 4.2, ease: "none" }, 0);
+    // Clean quick exit zoom
+    tl.to("#hook-title-wrap", { scale: 1.1, opacity: 0, duration: 0.2, ease: "power2.in" }, 4.12);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

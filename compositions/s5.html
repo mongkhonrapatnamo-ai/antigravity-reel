@@ -1,0 +1,165 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "KanitLocal";
+      src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0b0e17 0%, #1a2444 50%, #0d111e 100%);
+      overflow: hidden;
+      font-family: "KanitLocal", sans-serif;
+    }
+    .s5-cam { position: absolute; inset: 0; }
+    .s5-floor {
+      position: absolute;
+      left: -80px; right: -80px; top: 960px; height: 1000px;
+      background: #141c31;
+      border-top: 10px solid #ffd400;
+    }
+    .s5-title {
+      position: absolute;
+      top: 300px; left: 70px; right: 70px;
+      text-align: center;
+      z-index: 25;
+    }
+    .s5-title h2 {
+      font-size: 86px; font-weight: 800; margin: 0;
+      color: #ffd400;
+      text-shadow: 0 8px 0 #090b12, 0 0 36px rgba(255,212,0,0.55);
+      transform: skewX(-8deg);
+    }
+    .streak {
+      position: absolute;
+      height: 8px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      border-radius: 4px;
+      z-index: 5;
+    }
+    .lab-door {
+      position: absolute;
+      right: -20px; top: 470px;
+      width: 210px; height: 495px;
+      background: #1f2937;
+      border-left: 16px solid #22d3ee;
+      border-top: 16px solid #22d3ee;
+      box-shadow: -20px 0 60px rgba(34,211,238,0.28);
+      z-index: 8;
+    }
+    .lab-sign {
+      position: absolute;
+      top: 40px; left: 16px; right: 16px;
+      background: #0ea5e9;
+      color: #0b0e17;
+      font-size: 30px; font-weight: 800;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 8px;
+    }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="s5-cam" class="s5-cam" data-layout-allow-overflow>
+      <div class="s5-floor" data-layout-ignore></div>
+
+      <!-- High-speed streaks -->
+      <div id="s5-st1" class="streak" style="left:-300px;top:490px;width:440px;" data-layout-ignore></div>
+      <div id="s5-st2" class="streak" style="left:-200px;top:630px;width:520px;background:linear-gradient(90deg,transparent,#ffd400,transparent);" data-layout-ignore></div>
+      <div id="s5-st3" class="streak" style="left:-350px;top:770px;width:480px;" data-layout-ignore></div>
+      <div id="s5-st4" class="streak" style="left:-250px;top:880px;width:400px;background:linear-gradient(90deg,transparent,#ff3b4e,transparent);" data-layout-ignore></div>
+
+      <!-- Science lab doorway on the right -->
+      <div id="s5-door" class="lab-door" data-layout-ignore>
+        <div class="lab-sign">ห้องวิทย์</div>
+      </div>
+
+      <div id="s5-title" class="s5-title">
+        <h2>วิ่งสิรออะไร!</h2>
+      </div>
+
+      <!-- Sprinting trio -->
+      <div id="s5-boss" style="position:absolute;left:-200px;top:665px;width:190px;height:290px;z-index:16;" data-layout-ignore>
+        <svg viewBox="0 0 220 340" width="100%" height="100%">
+          <g transform="rotate(14 110 170)">
+            <rect x="64" y="218" width="40" height="96" rx="10" fill="#22c55e" stroke="#000" stroke-width="5" transform="rotate(-24 84 220)"/>
+            <rect x="116" y="218" width="40" height="96" rx="10" fill="#22c55e" stroke="#000" stroke-width="5" transform="rotate(28 136 220)"/>
+            <rect x="54" y="130" width="112" height="96" rx="14" fill="#2563eb" stroke="#000" stroke-width="5"/>
+            <rect x="14" y="130" width="38" height="80" rx="10" fill="#ffd400" stroke="#000" stroke-width="4" transform="rotate(35 34 140)"/>
+            <rect x="166" y="130" width="38" height="80" rx="10" fill="#ffd400" stroke="#000" stroke-width="4" transform="rotate(-45 186 140)"/>
+            <rect x="54" y="26" width="112" height="102" rx="22" fill="#ffd400" stroke="#000" stroke-width="5"/>
+            <circle cx="94" cy="70" r="8" fill="#111"/>
+            <circle cx="136" cy="70" r="8" fill="#111"/>
+            <ellipse cx="115" cy="100" rx="16" ry="11" fill="#111"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="s5-mint" style="position:absolute;left:-320px;top:675px;width:185px;height:285px;z-index:15;" data-layout-ignore>
+        <svg viewBox="0 0 220 340" width="100%" height="100%">
+          <g transform="rotate(14 110 170)">
+            <rect x="64" y="218" width="40" height="96" rx="10" fill="#1e293b" stroke="#000" stroke-width="5" transform="rotate(26 84 220)"/>
+            <rect x="116" y="218" width="40" height="96" rx="10" fill="#1e293b" stroke="#000" stroke-width="5" transform="rotate(-24 136 220)"/>
+            <rect x="58" y="132" width="104" height="94" rx="12" fill="#f1f5f9" stroke="#000" stroke-width="5"/>
+            <rect x="54" y="198" width="112" height="32" rx="6" fill="#7c3aed" stroke="#000" stroke-width="4"/>
+            <rect x="54" y="28" width="112" height="102" rx="22" fill="#f7d3ba" stroke="#000" stroke-width="5"/>
+            <path d="M48,70 Q46,16 110,16 Q174,16 172,70 L172,118 L152,112 L152,58 L68,58 L68,112 L48,118 Z" fill="#ff5da2" stroke="#000" stroke-width="5"/>
+            <rect x="70" y="66" width="38" height="22" rx="6" fill="#0f172a" stroke="#ff5da2" stroke-width="3"/>
+            <rect x="116" y="66" width="38" height="22" rx="6" fill="#0f172a" stroke="#ff5da2" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="s5-tiger" style="position:absolute;left:-440px;top:665px;width:195px;height:295px;z-index:14;" data-layout-ignore>
+        <svg viewBox="0 0 220 340" width="100%" height="100%">
+          <g transform="rotate(14 110 170)">
+            <rect x="62" y="218" width="42" height="96" rx="10" fill="#1f2937" stroke="#000" stroke-width="5" transform="rotate(-26 84 220)"/>
+            <rect x="116" y="218" width="42" height="96" rx="10" fill="#1f2937" stroke="#000" stroke-width="5" transform="rotate(24 136 220)"/>
+            <rect x="52" y="128" width="116" height="98" rx="14" fill="#f97316" stroke="#000" stroke-width="5"/>
+            <text x="110" y="192" text-anchor="middle" fill="#fff" font-family="KanitLocal" font-size="48" font-weight="800">9</text>
+            <rect x="54" y="24" width="112" height="102" rx="22" fill="#e8b892" stroke="#000" stroke-width="5"/>
+            <polygon points="48,58 62,14 88,42 110,6 132,42 158,14 172,58" fill="#ff3b30" stroke="#000" stroke-width="5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Chasing Principal Steel (huge silhouette behind) -->
+      <div id="s5-principal" style="position:absolute;left:-620px;top:525px;width:300px;height:440px;z-index:17;" data-layout-ignore>
+        <svg viewBox="0 0 400 440" width="100%" height="100%">
+          <g transform="rotate(12 200 220)">
+            <rect x="65" y="190" width="270" height="220" rx="18" fill="#141824" stroke="#000" stroke-width="6"/>
+            <polygon points="165,190 235,190 200,295" fill="#f3f4f6"/>
+            <polygon points="190,196 210,196 218,315 200,342 182,315" fill="#ff2a3d"/>
+            <rect x="115" y="30" width="170" height="158" rx="34" fill="#e5b887" stroke="#000" stroke-width="6"/>
+            <path d="M112,78 Q114,22 200,22 Q286,22 288,78 Z" fill="#1f2937" stroke="#000" stroke-width="5"/>
+            <rect x="136" y="102" width="44" height="18" rx="6" fill="#ff2a3d"/>
+            <rect x="220" y="102" width="44" height="18" rx="6" fill="#ff2a3d"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-title", { scale: 0.7, x: -40, opacity: 0 }, { scale: 1.05, x: 0, opacity: 1, duration: 0.32, ease: "back.out(2.4)" }, 0.05);
+    // Speed lines blasting left to right
+    tl.fromTo("#s5-st1", { x: 0 }, { x: 1500, duration: 0.85, repeat: 5, ease: "none" }, 0);
+    tl.fromTo("#s5-st2", { x: 0 }, { x: 1500, duration: 0.72, repeat: 6, ease: "none" }, 0.1);
+    tl.fromTo("#s5-st3", { x: 0 }, { x: 1500, duration: 0.9, repeat: 5, ease: "none" }, 0.2);
+    tl.fromTo("#s5-st4", { x: 0 }, { x: 1500, duration: 0.68, repeat: 6, ease: "none" }, 0.05);
+    // Running characters sprint right into the Science Lab!
+    tl.fromTo("#s5-boss", { x: 0, y: 0 }, { x: 1380, duration: 3.1, ease: "power1.in" }, 0.15);
+    tl.to("#s5-boss", { y: -28, duration: 0.16, yoyo: true, repeat: 18, ease: "sine.inOut" }, 0.15);
+    tl.fromTo("#s5-mint", { x: 0, y: 0 }, { x: 1480, duration: 3.25, ease: "power1.in" }, 0.25);
+    tl.to("#s5-mint", { y: -26, duration: 0.17, yoyo: true, repeat: 18, ease: "sine.inOut" }, 0.25);
+    tl.fromTo("#s5-tiger", { x: 0, y: 0 }, { x: 1580, duration: 3.35, ease: "power1.in" }, 0.35);
+    tl.to("#s5-tiger", { y: -32, duration: 0.15, yoyo: true, repeat: 20, ease: "sine.inOut" }, 0.35);
+    // Principal charges furiously right behind them
+    tl.fromTo("#s5-principal", { x: 0, y: 0 }, { x: 1260, duration: 3.7, ease: "power2.in" }, 0.7);
+    tl.to("#s5-principal", { y: -18, duration: 0.22, yoyo: true, repeat: 14, ease: "sine.inOut" }, 0.7);
+    // Dynamic camera rattle
+    tl.to("#s5-cam", { x: -8, duration: 0.08, yoyo: true, repeat: 20 }, 1.2);
+    tl.to("#s5-title", { opacity: 0, scale: 1.15, duration: 0.2 }, 4.72);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

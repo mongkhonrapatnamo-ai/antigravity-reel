@@ -1,0 +1,154 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "KanitLocal";
+      src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "KanitLocal", sans-serif;
+    }
+    .cap-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1090px;
+      height: 130px;
+      overflow: visible;
+    }
+    .cap-item {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 0;
+      text-align: center;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #ffd400;
+      background: rgba(11, 14, 23, 0.88);
+      border: 4px solid rgba(255, 212, 0, 0.85);
+      border-radius: 16px;
+      padding: 10px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      box-sizing: border-box;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap-layer" data-layout-allow-caption-zone>
+    <div id="cap_hook_0" class="cap-item">เช้าวันจันทร์</div>
+    <div id="cap_hook_1" class="cap-item">ที่ซวยที่สุด</div>
+    <div id="cap_hook_2" class="cap-item">ผอ.เหล็กสุ่มตรวจ</div>
+    <div id="cap_hook_3" class="cap-item">กระเป๋าหน้าประตู!</div>
+    <div id="cap_s1_0" class="cap-item">บอสดันแอบเอา</div>
+    <div id="cap_s1_1" class="cap-item">กล่องปริศนามาโรงเรียน</div>
+    <div id="cap_s1_2" class="cap-item">ทั้งมิ้นท์ทั้งไทเกอร์</div>
+    <div id="cap_s1_3" class="cap-item">ห้ามไม่ทัน!</div>
+    <div id="cap_s2_0" class="cap-item">มิ้นท์กระซิบให้รีบซ่อน</div>
+    <div id="cap_s2_1" class="cap-item">แต่ไทเกอร์ดันตกใจ</div>
+    <div id="cap_s2_2" class="cap-item">จนเผลอกระโดด</div>
+    <div id="cap_s2_3" class="cap-item">เตะกระเป๋า!</div>
+    <div id="cap_s3_0" class="cap-item">กล่องลอยข้ามหัวทุกคน</div>
+    <div id="cap_s3_1" class="cap-item">แล้วตกลงไป</div>
+    <div id="cap_s3_2" class="cap-item">ตรงหน้าผอ.เหล็ก</div>
+    <div id="cap_s3_3" class="cap-item">แบบเป๊ะๆ!</div>
+    <div id="cap_s4_0" class="cap-item">เงียบทั้งโรงเรียน!</div>
+    <div id="cap_s4_1" class="cap-item">ผอ.เหล็กลดแว่นลงช้าๆ</div>
+    <div id="cap_s4_2" class="cap-item">แล้วจ้องมาที่</div>
+    <div id="cap_s4_3" class="cap-item">แก๊งห้องบ๊วย!</div>
+    <div id="cap_s5_0" class="cap-item">บอสตะโกนคำเดียว</div>
+    <div id="cap_s5_1" class="cap-item">วิ่ง!</div>
+    <div id="cap_s5_2" class="cap-item">ทั้งสามคนพุ่งหนี</div>
+    <div id="cap_s5_3" class="cap-item">เข้าตึกวิทย์ทันที!</div>
+    <div id="cap_s6_0" class="cap-item">ในกล่องนั้น</div>
+    <div id="cap_s6_1" class="cap-item">มีอะไรกันแน่?</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap_hook_0", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 0.150);
+    tl.to("#cap_hook_0", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 0.843);
+    tl.set("#cap_hook_0", { opacity: 0, visibility: "hidden" }, 0.943);
+    tl.fromTo("#cap_hook_1", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 0.943);
+    tl.to("#cap_hook_1", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 1.576);
+    tl.set("#cap_hook_1", { opacity: 0, visibility: "hidden" }, 1.676);
+    tl.fromTo("#cap_hook_2", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 1.676);
+    tl.to("#cap_hook_2", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 2.552);
+    tl.set("#cap_hook_2", { opacity: 0, visibility: "hidden" }, 2.652);
+    tl.fromTo("#cap_hook_3", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 2.652);
+    tl.to("#cap_hook_3", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 3.590);
+    tl.set("#cap_hook_3", { opacity: 0, visibility: "hidden" }, 3.690);
+    tl.fromTo("#cap_s1_0", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 4.550);
+    tl.to("#cap_s1_0", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 5.188);
+    tl.set("#cap_s1_0", { opacity: 0, visibility: "hidden" }, 5.288);
+    tl.fromTo("#cap_s1_1", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 5.288);
+    tl.to("#cap_s1_1", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 6.481);
+    tl.set("#cap_s1_1", { opacity: 0, visibility: "hidden" }, 6.581);
+    tl.fromTo("#cap_s1_2", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 6.581);
+    tl.to("#cap_s1_2", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 7.773);
+    tl.set("#cap_s1_2", { opacity: 0, visibility: "hidden" }, 7.873);
+    tl.fromTo("#cap_s1_3", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 7.873);
+    tl.to("#cap_s1_3", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 8.450);
+    tl.set("#cap_s1_3", { opacity: 0, visibility: "hidden" }, 8.550);
+    tl.fromTo("#cap_s2_0", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 9.200);
+    tl.to("#cap_s2_0", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 10.519);
+    tl.set("#cap_s2_0", { opacity: 0, visibility: "hidden" }, 10.619);
+    tl.fromTo("#cap_s2_1", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 10.619);
+    tl.to("#cap_s2_1", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 11.616);
+    tl.set("#cap_s2_1", { opacity: 0, visibility: "hidden" }, 11.716);
+    tl.fromTo("#cap_s2_2", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 11.716);
+    tl.to("#cap_s2_2", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 12.390);
+    tl.set("#cap_s2_2", { opacity: 0, visibility: "hidden" }, 12.490);
+    tl.fromTo("#cap_s2_3", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 12.490);
+    tl.to("#cap_s2_3", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 13.100);
+    tl.set("#cap_s2_3", { opacity: 0, visibility: "hidden" }, 13.200);
+    tl.fromTo("#cap_s3_0", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 14.100);
+    tl.to("#cap_s3_0", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 15.207);
+    tl.set("#cap_s3_0", { opacity: 0, visibility: "hidden" }, 15.307);
+    tl.fromTo("#cap_s3_1", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 15.307);
+    tl.to("#cap_s3_1", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 15.811);
+    tl.set("#cap_s3_1", { opacity: 0, visibility: "hidden" }, 15.911);
+    tl.fromTo("#cap_s3_2", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 15.911);
+    tl.to("#cap_s3_2", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 16.717);
+    tl.set("#cap_s3_2", { opacity: 0, visibility: "hidden" }, 16.817);
+    tl.fromTo("#cap_s3_3", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 16.817);
+    tl.to("#cap_s3_3", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 17.260);
+    tl.set("#cap_s3_3", { opacity: 0, visibility: "hidden" }, 17.360);
+    tl.fromTo("#cap_s4_0", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 18.550);
+    tl.to("#cap_s4_0", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 19.665);
+    tl.set("#cap_s4_0", { opacity: 0, visibility: "hidden" }, 19.765);
+    tl.fromTo("#cap_s4_1", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 19.765);
+    tl.to("#cap_s4_1", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 21.015);
+    tl.set("#cap_s4_1", { opacity: 0, visibility: "hidden" }, 21.115);
+    tl.fromTo("#cap_s4_2", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 21.115);
+    tl.to("#cap_s4_2", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 21.892);
+    tl.set("#cap_s4_2", { opacity: 0, visibility: "hidden" }, 21.992);
+    tl.fromTo("#cap_s4_3", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 21.992);
+    tl.to("#cap_s4_3", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 22.770);
+    tl.set("#cap_s4_3", { opacity: 0, visibility: "hidden" }, 22.870);
+    tl.fromTo("#cap_s5_0", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 23.850);
+    tl.to("#cap_s5_0", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 24.861);
+    tl.set("#cap_s5_0", { opacity: 0, visibility: "hidden" }, 24.961);
+    tl.fromTo("#cap_s5_1", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 24.961);
+    tl.to("#cap_s5_1", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 25.231);
+    tl.set("#cap_s5_1", { opacity: 0, visibility: "hidden" }, 25.331);
+    tl.fromTo("#cap_s5_2", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 25.331);
+    tl.to("#cap_s5_2", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 26.417);
+    tl.set("#cap_s5_2", { opacity: 0, visibility: "hidden" }, 26.517);
+    tl.fromTo("#cap_s5_3", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 26.517);
+    tl.to("#cap_s5_3", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 27.750);
+    tl.set("#cap_s5_3", { opacity: 0, visibility: "hidden" }, 27.850);
+    tl.fromTo("#cap_s6_0", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 28.850);
+    tl.to("#cap_s6_0", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 29.667);
+    tl.set("#cap_s6_0", { opacity: 0, visibility: "hidden" }, 29.767);
+    tl.fromTo("#cap_s6_1", { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2)" }, 29.767);
+    tl.to("#cap_s6_1", { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, 30.750);
+    tl.set("#cap_s6_1", { opacity: 0, visibility: "hidden" }, 30.850);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

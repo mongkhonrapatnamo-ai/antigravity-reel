@@ -1,0 +1,225 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "KanitLocal";
+      src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "KanitLocal";
+      src: url("assets/fonts/Kanit-Bold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0b1124 0%, #162040 58%, #0f172a 100%);
+      overflow: hidden;
+      font-family: "KanitLocal", sans-serif;
+    }
+    .s1-cam {
+      position: absolute;
+      inset: 0;
+    }
+    .s1-gate {
+      position: absolute;
+      left: 60px;
+      right: 60px;
+      top: 470px;
+      height: 520px;
+      border-top: 22px solid #2b385d;
+      border-left: 28px solid #2b385d;
+      border-right: 28px solid #2b385d;
+      border-radius: 14px 14px 0 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 62px,
+        rgba(43, 56, 93, 0.72) 62px,
+        rgba(43, 56, 93, 0.72) 76px
+      );
+    }
+    .s1-floor {
+      position: absolute;
+      left: -40px;
+      right: -40px;
+      top: 970px;
+      height: 980px;
+      background: #141c31;
+      border-top: 10px solid #ffd400;
+    }
+    .s1-label {
+      position: absolute;
+      top: 350px;
+      left: 90px;
+      right: 90px;
+      text-align: center;
+      z-index: 20;
+    }
+    .s1-tag {
+      display: inline-block;
+      background: #ffd400;
+      color: #0b0e17;
+      font-size: 32px;
+      font-weight: 800;
+      padding: 6px 28px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .s1-head {
+      font-size: 72px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 6px 0 #090b12;
+      margin: 0;
+    }
+    .trio {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 565px;
+      height: 440px;
+      z-index: 12;
+    }
+    .char {
+      position: absolute;
+      width: 260px;
+      height: 400px;
+    }
+    .glow-box-aura {
+      position: absolute;
+      left: 440px;
+      top: 685px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 212, 0, 0.65) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 11;
+    }
+    .star {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="s1-cam" class="s1-cam" data-layout-allow-overflow>
+      <div class="star" style="left:160px;top:360px;" data-layout-ignore></div>
+      <div class="star" style="left:820px;top:380px;" data-layout-ignore></div>
+      <div class="star" style="left:320px;top:430px;" data-layout-ignore></div>
+      <div class="star" style="left:720px;top:420px;" data-layout-ignore></div>
+
+      <div class="s1-gate" data-layout-ignore></div>
+      <div class="s1-floor" data-layout-ignore></div>
+
+      <div id="s1-label" class="s1-label">
+        <div class="s1-tag">หน้าประตูโรงเรียน</div>
+        <h2 class="s1-head">ของต้องห้าม!</h2>
+      </div>
+
+      <div id="s1-aura" class="glow-box-aura" data-layout-ignore></div>
+
+      <div class="trio" data-layout-ignore>
+        <!-- Mint (Left) -->
+        <div id="s1-mint" class="char" style="left:105px;top:25px;">
+          <svg viewBox="0 0 220 340" width="100%" height="100%">
+            <!-- Legs -->
+            <rect x="64" y="220" width="40" height="100" rx="10" fill="#1e293b" stroke="#000" stroke-width="5"/>
+            <rect x="116" y="220" width="40" height="100" rx="10" fill="#1e293b" stroke="#000" stroke-width="5"/>
+            <!-- Skirt / Torso -->
+            <rect x="58" y="132" width="104" height="94" rx="12" fill="#f1f5f9" stroke="#000" stroke-width="5"/>
+            <polygon points="102,135 118,135 123,188 110,202 97,188" fill="#8b5cf6"/>
+            <rect x="54" y="198" width="112" height="32" rx="6" fill="#7c3aed" stroke="#000" stroke-width="4"/>
+            <!-- Arms -->
+            <rect x="20" y="138" width="36" height="86" rx="10" fill="#f7d3ba" stroke="#000" stroke-width="4"/>
+            <rect id="s1-mint-arm-r" x="164" y="116" width="36" height="82" rx="10" fill="#f7d3ba" stroke="#000" stroke-width="4"/>
+            <!-- Head -->
+            <rect x="54" y="28" width="112" height="102" rx="22" fill="#f7d3ba" stroke="#000" stroke-width="5"/>
+            <!-- Pink Hair -->
+            <path d="M48,70 Q46,16 110,16 Q174,16 172,70 L172,118 L152,112 L152,58 L68,58 L68,112 L48,118 Z" fill="#ff5da2" stroke="#000" stroke-width="5"/>
+            <!-- Shades -->
+            <rect x="66" y="66" width="40" height="24" rx="6" fill="#0f172a" stroke="#ff5da2" stroke-width="3"/>
+            <rect x="114" y="66" width="40" height="24" rx="6" fill="#0f172a" stroke="#ff5da2" stroke-width="3"/>
+            <rect x="106" y="75" width="8" height="5" fill="#0f172a"/>
+            <!-- Worried mouth -->
+            <path d="M92,108 Q110,98 128,108" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Tiger (Right) -->
+        <div id="s1-tiger" class="char" style="left:715px;top:15px;">
+          <svg viewBox="0 0 220 340" width="100%" height="100%">
+            <!-- Legs -->
+            <rect x="62" y="220" width="42" height="104" rx="10" fill="#1f2937" stroke="#000" stroke-width="5"/>
+            <rect x="116" y="220" width="42" height="104" rx="10" fill="#1f2937" stroke="#000" stroke-width="5"/>
+            <!-- Sports Jersey #9 -->
+            <rect x="52" y="128" width="116" height="98" rx="14" fill="#f97316" stroke="#000" stroke-width="5"/>
+            <text x="110" y="192" text-anchor="middle" fill="#fff" font-family="KanitLocal" font-size="48" font-weight="800">9</text>
+            <!-- Arms shaking -->
+            <rect x="12" y="132" width="38" height="86" rx="10" fill="#e8b892" stroke="#000" stroke-width="4"/>
+            <rect x="170" y="132" width="38" height="86" rx="10" fill="#e8b892" stroke="#000" stroke-width="4"/>
+            <!-- Head -->
+            <rect x="54" y="24" width="112" height="102" rx="22" fill="#e8b892" stroke="#000" stroke-width="5"/>
+            <!-- Spiky Red Hair -->
+            <polygon points="48,58 62,14 88,42 110,6 132,42 158,14 172,58" fill="#ff3b30" stroke="#000" stroke-width="5"/>
+            <!-- Wide scared eyes -->
+            <circle cx="88" cy="74" r="11" fill="#fff" stroke="#000" stroke-width="3"/>
+            <circle cx="88" cy="74" r="4" fill="#000"/>
+            <circle cx="132" cy="74" r="11" fill="#fff" stroke="#000" stroke-width="3"/>
+            <circle cx="132" cy="74" r="4" fill="#000"/>
+            <!-- Open scared mouth -->
+            <rect x="92" y="96" width="36" height="18" rx="8" fill="#7f1d1d" stroke="#000" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <!-- Boss / Noob (Center holding Mystery Box) -->
+        <div id="s1-boss" class="char" style="left:410px;top:5px;">
+          <svg viewBox="0 0 220 340" width="100%" height="100%">
+            <!-- Classic Noob Green Legs -->
+            <rect x="64" y="220" width="40" height="104" rx="10" fill="#22c55e" stroke="#000" stroke-width="5"/>
+            <rect x="116" y="220" width="40" height="104" rx="10" fill="#22c55e" stroke="#000" stroke-width="5"/>
+            <!-- Blue Torso -->
+            <rect x="54" y="130" width="112" height="96" rx="14" fill="#2563eb" stroke="#000" stroke-width="5"/>
+            <!-- Yellow Arms hugging box -->
+            <rect x="16" y="140" width="38" height="72" rx="10" fill="#ffd400" stroke="#000" stroke-width="4" transform="rotate(-18 35 170)"/>
+            <rect x="166" y="140" width="38" height="72" rx="10" fill="#ffd400" stroke="#000" stroke-width="4" transform="rotate(18 185 170)"/>
+            <!-- Glowing Mystery Box -->
+            <g id="s1-box">
+              <rect x="58" y="150" width="104" height="82" rx="12" fill="#ffd400" stroke="#000" stroke-width="6"/>
+              <rect x="68" y="160" width="84" height="62" rx="6" fill="#fef08a"/>
+              <text x="110" y="208" text-anchor="middle" fill="#b45309" font-family="KanitLocal" font-size="52" font-weight="800">?</text>
+            </g>
+            <!-- Classic Noob Yellow Head -->
+            <rect x="54" y="26" width="112" height="102" rx="22" fill="#ffd400" stroke="#000" stroke-width="5"/>
+            <circle cx="88" cy="70" r="8" fill="#111"/>
+            <circle cx="132" cy="70" r="8" fill="#111"/>
+            <!-- Big goofy grin -->
+            <path d="M78,94 Q110,122 142,94" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Gentle camera pan/zoom in
+    tl.fromTo("#s1-cam", { scale: 1.08, x: -18 }, { scale: 1.0, x: 18, duration: 4.7, ease: "sine.inOut" }, 0);
+    // Title pop
+    tl.fromTo("#s1-label", { y: -35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "back.out(2)" }, 0.05);
+    // Characters pop in with stagger
+    tl.fromTo("#s1-boss", { y: 65, scale: 0.9 }, { y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.1);
+    tl.fromTo("#s1-mint", { x: -45, opacity: 0.2 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s1-tiger", { x: 45, opacity: 0.2 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.32);
+    // Aura pulsing on mystery box
+    tl.fromTo("#s1-aura", { scale: 0.85, opacity: 0.5 }, { scale: 1.35, opacity: 0.95, duration: 0.8, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0.3);
+    // Continuous character acting
+    tl.to("#s1-boss", { y: -12, duration: 0.65, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.6);
+    tl.to("#s1-tiger", { x: -8, duration: 0.11, yoyo: true, repeat: 28, ease: "sine.inOut" }, 0.9);
+    tl.to("#s1-mint", { rotation: -3, duration: 0.9, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.8);
+    // Exit whip slightly before cut
+    tl.to("#s1-label", { opacity: 0, y: -20, duration: 0.2 }, 4.48);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>
