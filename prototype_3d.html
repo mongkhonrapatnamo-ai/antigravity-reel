@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Roblox Prototype — 10s Test</title>
+  <script src="assets/vendor/three.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "KanitLocal";
+      src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #87cefa;
+      font-family: "KanitLocal", sans-serif;
+    }
+    #canvas-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    canvas {
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+    /* Crisp subtle caption preview for stills */
+    #hud-caption {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      bottom: 200px;
+      text-align: center;
+      pointer-events: none;
+    }
+    #hud-caption span {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffd400;
+      border: 4px solid #ffd400;
+      border-radius: 20px;
+      padding: 12px 30px;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.2;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    #hud-shot {
+      position: absolute;
+      top: 90px;
+      left: 60px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 24px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="hud-shot">SHOT 1</div>
+  <div id="hud-caption"><span id="hud-text">ซวยแล้ว ผอ.สุ่มตรวจกระเป๋า!</span></div>
+
+  <script>
+    const W = 1080, H = 1920;
+
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.92;
+    document.getElementById("canvas-wrap").appendChild(renderer.domElement);
+
+    // Scene & bright morning sky
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0xcbe9ff, 26, 68);
+
+    // Sky gradient dome
+    const skyCanvas = document.createElement("canvas");
+    skyCanvas.width = 32; skyCanvas.height = 512;
+    const sctx = skyCanvas.getContext("2d");
+    const sgrad = sctx.createLinearGradient(0, 0, 0, 512);
+    sgrad.addColorStop(0.0, "#1d74d8");
+    sgrad.addColorStop(0.45, "#59b5f8");
+    sgrad.addColorStop(0.75, "#b8e2ff");
+    sgrad.addColorStop(1.0, "#ffebb8");
+    sctx.fillStyle = sgrad;
+    sctx.fillRect(0, 0, 32, 512);
+    const skyTex = new THREE.CanvasTexture(skyCanvas);
+    skyTex.encoding = THREE.sRGBEncoding;
+    scene.background = skyTex;
+
+    // Camera (narrower vertical-friendly FOV so characters look big & cinematic)
+    const camera = new THREE.PerspectiveCamera(48, W / H, 0.1, 120);
+
+    // Morning lighting
+    const hemi = new THREE.HemisphereLight(0xd8f0ff, 0x7ba352, 0.68);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(0xfff0c4, 1.35);
+    sun.position.set(11, 18, 12);
+    sun.castShadow = true;
+    sun.shadow.mapSize.width = 2048;
+    sun.shadow.mapSize.height = 2048;
+    sun.shadow.camera.near = 2;
+    sun.shadow.camera.far = 45;
+    sun.shadow.camera.left = -16;
+    sun.shadow.camera.right = 16;
+    sun.shadow.camera.top = 18;
+    sun.shadow.camera.bottom = -12;
+    sun.shadow.bias = -0.0005;
+    scene.add(sun);
+
+    const rim = new THREE.DirectionalLight(0x9bd0ff, 0.48);
+    rim.position.set(-10, 9, -12);
+    scene.add(rim);
+
+    // Helper: CanvasTexture creator
+    function makeCanvasTex(w, h, drawFn) {
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      drawFn(ctx, w, h);
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function stdMat(color, opts = {}) {
+      return new THREE.MeshStandardMaterial({
+        color,
+        roughness: opts.roughness !== undefined ? opts.roughness : 0.62,
+        metalness: opts.metalness !== undefined ? opts.metalness : 0.04,
+        ...opts,
+      });
+    }
+
+    function makeBox(w, h, d, mat, cast = true, receive = true) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.castShadow = cast;
+      m.receiveShadow = receive;
+      return m;
+    }
+
+    // ============ BRIGHT MORNING SCHOOL ENVIRONMENT ============
+    // Ground pavement
+    const tileTex = makeCanvasTex(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = "#e6e1d6";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#cfc8b8";
+      ctx.lineWidth = 6;
+      for (let i = 0; i <= 4; i++) {
+        ctx.beginPath(); ctx.moveTo(i * 128, 0); ctx.lineTo(i * 128, h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i * 128); ctx.lineTo(w, i * 128); ctx.stroke();
+      }
+      // Subtle speckle
+      for (let i = 0; i < 600; i++) {
+        const x = (i * 73) % w;
+        const y = (i * 137) % h;
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.22)" : "rgba(120,110,95,0.10)";
+        ctx.fillRect(x, y, 4, 4);
+      }
+    });
+    tileTex.wrapS = tileTex.wrapT = THREE.RepeatWrapping;
+    tileTex.repeat.set(10, 10);
+
+    const ground = makeBox(60, 0.5, 60, new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.85 }), false, true);
+    ground.position.y = -0.25;
+    scene.add(ground);
+
+    // Asphalt road strip in front of school gate
+    const road = makeBox(60, 0.06, 5.5, stdMat(0x475569, { roughness: 0.9 }), false, true);
+    road.position.set(0, 0.01, 4.4);
+    scene.add(road);
+
+    // Yellow curb + white crosswalk stripes
+    const curb = makeBox(60, 0.14, 0.32, stdMat(0xfacc15, { roughness: 0.65 }), true, true);
+    curb.position.set(0, 0.07, 1.65);
+    scene.add(curb);
+    for (let i = -5; i <= 5; i++) {
+      const stripe = makeBox(0.95, 0.07, 2.2, stdMat(0xf8fafc, { roughness: 0.85 }), false, true);
+      stripe.position.set(i * 1.65, 0.015, 4.4);
+      scene.add(stripe);
+    }
+
+    // Green grass lawns on left & right of school courtyard
+    const grassMat = stdMat(0x52b748, { roughness: 0.92 });
+    const lawnL = makeBox(18, 0.1, 14, grassMat, false, true);
+    lawnL.position.set(-14.2, 0.03, -6.5);
+    scene.add(lawnL);
+    const lawnR = makeBox(18, 0.1, 14, grassMat, false, true);
+    lawnR.position.set(14.2, 0.03, -6.5);
+    scene.add(lawnR);
+
+    // School gate fence + brick pillars
+    const pillarMat = stdMat(0xf3d5b5, { roughness: 0.72 });
+    const capMat = stdMat(0xd97706, { roughness: 0.6 });
+    const ironMat = stdMat(0x1e293b, { roughness: 0.38, metalness: 0.6 });
+
+    function addPillar(x, z) {
+      const g = new THREE.Group();
+      const base = makeBox(1.15, 0.45, 1.15, stdMat(0xcbd5e1));
+      base.position.y = 0.225;
+      g.add(base);
+      const col = makeBox(0.95, 3.2, 0.95, pillarMat);
+      col.position.y = 2.0;
+      g.add(col);
+      const cap = makeBox(1.22, 0.32, 1.22, capMat);
+      cap.position.y = 3.72;
+      g.add(cap);
+      g.position.set(x, 0, z);
+      scene.add(g);
+    }
+    addPillar(-3.9, -2.5);
+    addPillar(3.9, -2.5);
+    addPillar(-9.8, -2.5);
+    addPillar(9.8, -2.5);
+
+    // Low walls & iron bars flanking the gate
+    function addFence(x1, x2, z) {
+      const len = Math.abs(x2 - x1);
+      const cx = (x1 + x2) / 2;
+      const wall = makeBox(len, 1.0, 0.52, pillarMat);
+      wall.position.set(cx, 0.5, z);
+      scene.add(wall);
+      const topRail = makeBox(len, 0.14, 0.16, ironMat);
+      topRail.position.set(cx, 2.55, z);
+      scene.add(topRail);
+      const botRail = makeBox(len, 0.14, 0.16, ironMat);
+      botRail.position.set(cx, 1.25, z);
+      scene.add(botRail);
+      const count = Math.floor(len / 0.55);
+      for (let i = 0; i <= count; i++) {
+        const bx = x1 + (i / count) * (x2 - x1);
+        const bar = makeBox(0.09, 1.7, 0.09, ironMat);
+        bar.position.set(bx, 1.85, z);
+        scene.add(bar);
+      }
+    }
+    addFence(-9.4, -4.35, -2.5);
+    addFence(4.35, 9.4, -2.5);
+
+    // Overhead school arch sign
+    const signTex = makeCanvasTex(1024, 220, (ctx, w, h) => {
+      ctx.fillStyle = "#1d4ed8";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#ffd400";
+      ctx.lineWidth = 18;
+      ctx.strokeRect(12, 12, w - 24, h - 24);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 84px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("โรงเรียนบ้านบล็อก", w / 2, h / 2 + 6);
+    });
+    const archBeam = makeBox(9.2, 1.45, 0.55, [
+      stdMat(0x1d4ed8), stdMat(0x1d4ed8), stdMat(0x1d4ed8), stdMat(0x1d4ed8),
+      new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.4 }),
+      new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.4 }),
+    ]);
+    archBeam.position.set(0, 4.35, -2.5);
+    scene.add(archBeam);
+
+    // Main School Building (bright cream + blue windows + warm roof)
+    const bldg = new THREE.Group();
+    const bBody = makeBox(24, 8.8, 7.5, stdMat(0xfdf2e3, { roughness: 0.78 }));
+    bBody.position.y = 4.4;
+    bldg.add(bBody);
+
+    // Accent stripe & roof
+    const bStripe = makeBox(24.3, 0.65, 7.75, stdMat(0x2563eb));
+    bStripe.position.y = 4.55;
+    bldg.add(bStripe);
+    const roof = makeBox(25.6, 1.1, 8.8, stdMat(0xc2410c, { roughness: 0.7 }));
+    roof.position.y = 9.35;
+    bldg.add(roof);
+    const roofTop = makeBox(21.5, 1.1, 6.2, stdMat(0xea580c, { roughness: 0.7 }));
+    roofTop.position.y = 10.35;
+    bldg.add(roofTop);
+
+    // Entrance canopy & door
+    const canopy = makeBox(6.8, 0.45, 2.8, stdMat(0x1e40af));
+    canopy.position.set(0, 3.65, 4.75);
+    bldg.add(canopy);
+    const door = makeBox(3.4, 3.4, 0.3, stdMat(0x334155, { roughness: 0.45 }));
+    door.position.set(0, 1.7, 3.78);
+    bldg.add(door);
+
+    // Windows grid
+    const winMat = stdMat(0x60a5fa, { roughness: 0.12, metalness: 0.35, emissive: 0x1d4ed8, emissiveIntensity: 0.12 });
+    const frameMat = stdMat(0xffffff, { roughness: 0.5 });
+    for (const wy of [2.45, 6.55]) {
+      for (let wx = -9.5; wx <= 9.5; wx += 3.15) {
+        if (wy < 4 && Math.abs(wx) < 2.2) continue;
+        const wf = makeBox(1.9, 2.0, 0.22, frameMat);
+        wf.position.set(wx, wy, 3.75);
+        bldg.add(wf);
+        const wg = makeBox(1.55, 1.62, 0.26, winMat);
+        wg.position.set(wx, wy, 3.77);
+        bldg.add(wg);
+      }
+    }
+    bldg.position.set(0, 0, -12.5);
+    scene.add(bldg);
+
+    // Blocky Roblox Trees
+    function addTree(x, z, scale = 1) {
+      const g = new THREE.Group();
+      const trunk = makeBox(0.8, 2.6, 0.8, stdMat(0x854d0e, { roughness: 0.88 }));
+      trunk.position.y = 1.3;
+      g.add(trunk);
+      const l1 = makeBox(3.0, 2.0, 3.0, stdMat(0x22c55e, { roughness: 0.78 }));
+      l1.position.y = 3.2;
+      g.add(l1);
+      const l2 = makeBox(2.2, 1.5, 2.2, stdMat(0x16a34a, { roughness: 0.78 }));
+      l2.position.y = 4.6;
+      g.add(l2);
+      const l3 = makeBox(1.2, 0.9, 1.2, stdMat(0x4ade80, { roughness: 0.75 }));
+      l3.position.y = 5.6;
+      g.add(l3);
+      g.scale.setScalar(scale);
+      g.position.set(x, 0, z);
+      scene.add(g);
+    }
+    addTree(-6.8, -5.2, 1.05);
+    addTree(6.8, -5.2, 1.15);
+    addTree(-11.8, -8.5, 1.3);
+    addTree(11.8, -8.5, 1.2);
+    addTree(-9.2, 0.4, 0.85);
+    addTree(9.2, 0.4, 0.9);
+
+    // Blocky morning clouds
+    const clouds = [];
+    const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 });
+    function addCloud(x, y, z, s = 1) {
+      const g = new THREE.Group();
+      const c1 = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.1, 2.0), cloudMat);
+      const c2 = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 1.6), cloudMat);
+      c2.position.set(-0.5, 0.8, 0);
+      const c3 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.8, 1.5), cloudMat);
+      c3.position.set(0.9, 0.65, 0.1);
+      g.add(c1, c2, c3);
+      g.scale.setScalar(s);
+      g.position.set(x, y, z);
+      g.userData.baseX = x;
+      scene.add(g);
+      clouds.push(g);
+    }
+    addCloud(-8, 13.5, -22, 1.3);
+    addCloud(5.5, 15.2, -25, 1.55);
+    addCloud(13, 12.2, -20, 1.0);
+    addCloud(-14, 11.5, -18, 1.1);
+
+    // Bright morning sun disc
+    const sunDisc = new THREE.Mesh(
+      new THREE.SphereGeometry(2.2, 24, 24),
+      new THREE.MeshBasicMaterial({ color: 0xfff5c0 })
+    );
+    sunDisc.position.set(14, 16, -34);
+    scene.add(sunDisc);
+
+    // ============ ARTICULATED 3D ROBLOX CHARACTER BUILDER ============
+    function buildRobloxChar(cfg) {
+      const root = new THREE.Group();
+
+      // Torso (centered at y = 2.1, height = 1.6)
+      const torsoMat = cfg.torsoTex
+        ? [stdMat(cfg.torso), stdMat(cfg.torso), stdMat(cfg.torso), stdMat(cfg.torso), new THREE.MeshStandardMaterial({ map: cfg.torsoTex, roughness: 0.55 }), stdMat(cfg.torso)]
+        : stdMat(cfg.torso, { roughness: 0.55 });
+      const torsoW = cfg.broad ? 1.75 : 1.38;
+      const torso = makeBox(torsoW, 1.56, 0.78, torsoMat);
+      torso.position.y = 2.18;
+      root.add(torso);
+
+      if (cfg.tie) {
+        const tie = makeBox(0.24, 0.92, 0.08, stdMat(cfg.tie, { roughness: 0.45 }));
+        tie.position.set(0, 2.25, 0.41);
+        root.add(tie);
+      }
+      if (cfg.shirtV) {
+        const sv = makeBox(0.62, 0.55, 0.06, stdMat(0xf8fafc));
+        sv.position.set(0, 2.66, 0.40);
+        root.add(sv);
+      }
+      if (cfg.skirt) {
+        const sk = makeBox(1.48, 0.48, 0.86, stdMat(cfg.skirt));
+        sk.position.y = 1.46;
+        root.add(sk);
+      }
+
+      // Legs with hip pivots
+      const legMat = stdMat(cfg.legs, { roughness: 0.65 });
+      const shoeMat = stdMat(cfg.shoes || 0x111827, { roughness: 0.4 });
+      function makeLeg(xOff) {
+        const piv = new THREE.Group();
+        piv.position.set(xOff, 1.42, 0);
+        const leg = makeBox(0.58, 1.28, 0.62, legMat);
+        leg.position.y = -0.64;
+        piv.add(leg);
+        const shoe = makeBox(0.62, 0.24, 0.74, shoeMat);
+        shoe.position.set(0, -1.3, 0.06);
+        piv.add(shoe);
+        return piv;
+      }
+      const legL = makeLeg(-0.34);
+      const legR = makeLeg(0.34);
+      root.add(legL, legR);
+
+      // Arms with shoulder pivots
+      const armMat = stdMat(cfg.arms, { roughness: 0.58 });
+      const handMat = stdMat(cfg.skin, { roughness: 0.58 });
+      function makeArm(xOff) {
+        const piv = new THREE.Group();
+        piv.position.set(xOff, 2.86, 0);
+        const arm = makeBox(0.54, 1.24, 0.58, armMat);
+        arm.position.y = -0.58;
+        piv.add(arm);
+        const hand = makeBox(0.48, 0.34, 0.5, handMat);
+        hand.position.y = -1.25;
+        piv.add(hand);
+        return piv;
+      }
+      const armOffset = torsoW / 2 + 0.30;
+      const armL = makeArm(-armOffset);
+      const armR = makeArm(armOffset);
+      root.add(armL, armR);
+
+      // Head with neck pivot
+      const headPivot = new THREE.Group();
+      headPivot.position.set(0, 2.98, 0);
+      const skinMat = stdMat(cfg.skin, { roughness: 0.5 });
+      const faceMat = new THREE.MeshStandardMaterial({ map: cfg.faceTex, roughness: 0.45 });
+      const head = makeBox(1.06, 1.02, 1.02, [skinMat, skinMat, skinMat, skinMat, faceMat, skinMat]);
+      head.position.y = 0.56;
+      headPivot.add(head);
+
+      // Optional hair/glasses geometry
+      if (cfg.hair) headPivot.add(cfg.hair);
+      if (cfg.glasses3d) headPivot.add(cfg.glasses3d);
+      root.add(headPivot);
+
+      root.scale.setScalar(cfg.scale || 1.0);
+      root.userData = { headPivot, armL, armR, legL, legR, torso };
+      return root;
+    }
+
+    // Faces via CanvasTexture
+    const principalFace = makeCanvasTex(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = "#e8bc8f";
+      ctx.fillRect(0, 0, w, h);
+      // Stern angled eyebrows
+      ctx.fillStyle = "#111827";
+      ctx.save(); ctx.translate(148, 178); ctx.rotate(0.24); ctx.fillRect(-75, -18, 150, 32); ctx.restore();
+      ctx.save(); ctx.translate(364, 178); ctx.rotate(-0.24); ctx.fillRect(-75, -18, 150, 32); ctx.restore();
+      // Narrow intense eyes
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(120, 222, 68, 28);
+      ctx.fillRect(324, 222, 68, 28);
+      ctx.fillStyle = "#ff2a3d";
+      ctx.fillRect(142, 228, 24, 16);
+      ctx.fillRect(346, 228, 24, 16);
+      // Firm frown
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(175, 368, 162, 28);
+    });
+
+    const bossFace = makeCanvasTex(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = "#ffd400";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#111";
+      ctx.beginPath(); ctx.arc(165, 200, 32, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(347, 200, 32, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#111"; ctx.lineWidth = 28; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(256, 265, 118, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+    });
+
+    const mintFace = makeCanvasTex(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = "#f7d3ba";
+      ctx.fillRect(0, 0, w, h);
+      // Stylish shades
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(72, 178, 160, 88);
+      ctx.fillRect(280, 178, 160, 88);
+      ctx.fillRect(232, 206, 48, 22);
+      ctx.strokeStyle = "#ff5da2"; ctx.lineWidth = 10;
+      ctx.strokeRect(72, 178, 160, 88);
+      ctx.strokeRect(280, 178, 160, 88);
+      // Reflection glint
+      ctx.fillStyle = "rgba(255,255,255,0.4)";
+      ctx.fillRect(92, 190, 26, 62);
+      ctx.fillRect(300, 190, 26, 62);
+      // Worried mouth
+      ctx.strokeStyle = "#111"; ctx.lineWidth = 22; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(256, 415, 72, 1.2 * Math.PI, 1.8 * Math.PI); ctx.stroke();
+    });
+
+    const tigerFace = makeCanvasTex(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = "#e8b892";
+      ctx.fillRect(0, 0, w, h);
+      // Wide panicked eyes (symmetric crisp outlines)
+      ctx.strokeStyle = "#000"; ctx.lineWidth = 12;
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(162, 205, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(350, 205, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#000";
+      ctx.beginPath(); ctx.arc(162, 205, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(350, 205, 18, 0, Math.PI * 2); ctx.fill();
+      // Open O mouth
+      ctx.fillStyle = "#7f1d1d";
+      ctx.beginPath(); ctx.ellipse(256, 365, 62, 46, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#000"; ctx.lineWidth = 10; ctx.stroke();
+    });
+
+    const tigerJersey = makeCanvasTex(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = "#f97316";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#fff7ed";
+      ctx.fillRect(0, 0, w, 46);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 280px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("9", w / 2, h / 2 + 28);
+    });
+
+    // Principal Hair & 3D gold-rimmed glasses
+    const pHair = new THREE.Group();
+    const pTop = makeBox(1.14, 0.34, 1.12, stdMat(0x1f2937));
+    pTop.position.set(0, 1.08, -0.02);
+    const pBack = makeBox(1.12, 0.56, 0.22, stdMat(0x1f2937));
+    pBack.position.set(0, 0.72, -0.48);
+    pHair.add(pTop, pBack);
+
+    const pGlasses = new THREE.Group();
+    const lensMat = new THREE.MeshStandardMaterial({ color: 0x0b1220, roughness: 0.08, metalness: 0.85, emissive: 0x38bdf8, emissiveIntensity: 0.25 });
+    const gFrameMat = stdMat(0xffd400, { roughness: 0.25, metalness: 0.8 });
+    const fL = makeBox(0.42, 0.26, 0.09, gFrameMat);
+    fL.position.set(-0.26, 0.58, 0.54);
+    const fR = makeBox(0.42, 0.26, 0.09, gFrameMat);
+    fR.position.set(0.26, 0.58, 0.54);
+    const lL = makeBox(0.32, 0.18, 0.11, lensMat);
+    lL.position.set(-0.26, 0.58, 0.55);
+    const lR = makeBox(0.32, 0.18, 0.11, lensMat);
+    lR.position.set(0.26, 0.58, 0.55);
+    const bridge = makeBox(0.14, 0.06, 0.08, gFrameMat);
+    bridge.position.set(0, 0.59, 0.55);
+    pGlasses.add(fL, fR, lL, lR, bridge);
+
+    // Mint Pink Hair
+    const mHair = new THREE.Group();
+    const mTop = makeBox(1.18, 0.38, 1.16, stdMat(0xff5da2));
+    mTop.position.set(0, 1.06, -0.02);
+    const mL = makeBox(0.22, 0.92, 0.92, stdMat(0xff5da2));
+    mL.position.set(-0.56, 0.62, -0.06);
+    const mR = makeBox(0.22, 0.92, 0.92, stdMat(0xff5da2));
+    mR.position.set(0.56, 0.62, -0.06);
+    const mB = makeBox(1.26, 0.94, 0.26, stdMat(0xff5da2));
+    mB.position.set(0, 0.62, -0.48);
+    mHair.add(mTop, mL, mR, mB);
+
+    // Tiger Spiky Red Hair
+    const tHair = new THREE.Group();
+    const tBase = makeBox(1.12, 0.26, 1.08, stdMat(0xff3b30));
+    tBase.position.set(0, 1.08, -0.02);
+    tHair.add(tBase);
+    for (const sx of [-0.36, 0, 0.36]) {
+      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.56, 4), stdMat(0xff3b30));
+      spike.position.set(sx, 1.38, 0.08);
+      spike.rotation.y = Math.PI / 4;
+      spike.castShadow = true;
+      tHair.add(spike);
+    }
+
+    // Build all 4 characters!
+    const principal = buildRobloxChar({
+      torso: 0x111827, broad: true, shirtV: true, tie: 0xff2a3d,
+      legs: 0x0f172a, arms: 0x111827, skin: 0xe8bc8f,
+      faceTex: principalFace, hair: pHair, glasses3d: pGlasses, scale: 1.12,
+    });
+    principal.position.set(0, 0, 3.0);
+    principal.rotation.y = Math.PI; // Facing toward the trio (-z)
+    scene.add(principal);
+
+    const boss = buildRobloxChar({
+      torso: 0x2563eb, legs: 0x22c55e, arms: 0xffd400, skin: 0xffd400,
+      shoes: 0x1e293b, faceTex: bossFace, scale: 1.0,
+    });
+    boss.position.set(0, 0, -1.8);
+    scene.add(boss);
+
+    const mint = buildRobloxChar({
+      torso: 0xf1f5f9, tie: 0x7c3aed, skirt: 0x7c3aed, legs: 0x1e293b,
+      arms: 0xf7d3ba, skin: 0xf7d3ba, faceTex: mintFace, hair: mHair, scale: 0.96,
+    });
+    mint.position.set(-1.95, 0, -2.35);
+    mint.rotation.y = 0.25;
+    scene.add(mint);
+
+    const tiger = buildRobloxChar({
+      torso: 0xf97316, torsoTex: tigerJersey, legs: 0x1f2937,
+      arms: 0xe8b892, skin: 0xe8b892, faceTex: tigerFace, hair: tHair, scale: 1.02,
+    });
+    tiger.position.set(1.95, 0, -2.2);
+    tiger.rotation.y = -0.26;
+    scene.add(tiger);
+
+    // 3D Glowing Mystery Box held by Boss
+    const qTex = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = "#ffd400";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#b45309";
+      ctx.lineWidth = 22;
+      ctx.strokeRect(12, 12, w - 24, h - 24);
+      ctx.fillStyle = "#78350f";
+      ctx.font = "800 175px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("?", w / 2, h / 2 + 12);
+    });
+    const boxMat = new THREE.MeshStandardMaterial({
+      map: qTex, roughness: 0.25, metalness: 0.2,
+      emissive: 0xffd400, emissiveIntensity: 0.35,
+    });
+    const mysteryBox = makeBox(0.95, 0.85, 0.95, boxMat);
+    mysteryBox.position.set(0, 2.05, 0.78);
+    boss.add(mysteryBox);
+
+    // Subtle light radiating from the mystery box
+    const boxLight = new THREE.PointLight(0xffd400, 1.4, 5.5);
+    boxLight.position.set(0, 2.1, 1.0);
+    boss.add(boxLight);
+
+    // Deterministic animation updater driven by time t in [0, 10]
+    function setTime(t) {
+      const s = Math.sin;
+      const c = Math.cos;
+
+      // Clouds gently drift
+      clouds.forEach((cl, i) => {
+        cl.position.x = cl.userData.baseX + t * (0.28 + i * 0.05);
+      });
+
+      // Mystery box gentle pulse
+      mysteryBox.material.emissiveIntensity = 0.28 + 0.18 * (0.5 + 0.5 * s(t * 5.2));
+      boxLight.intensity = 1.2 + 0.55 * (0.5 + 0.5 * s(t * 5.2));
+
+      // Idle breathing & lively joint acting
+      principal.userData.headPivot.rotation.y = 0.08 * s(t * 1.6);
+      principal.userData.headPivot.rotation.x = 0.06;
+      principal.userData.armL.rotation.x = -0.15 + 0.08 * s(t * 2.1);
+      principal.userData.armR.rotation.x = -0.35 + 0.14 * s(t * 2.5);
+
+      boss.userData.armL.rotation.x = -0.82 + 0.04 * s(t * 3.0);
+      boss.userData.armR.rotation.x = -0.82 + 0.04 * s(t * 3.0);
+      boss.userData.armL.rotation.z = 0.28;
+      boss.userData.armR.rotation.z = -0.28;
+      boss.userData.headPivot.rotation.y = 0.12 * s(t * 2.4);
+      boss.position.y = Math.abs(s(t * 3.0)) * 0.06;
+
+      mint.userData.armR.rotation.x = -1.35 + 0.2 * s(t * 5.5);
+      mint.userData.armL.rotation.x = -0.2 + 0.08 * c(t * 3.0);
+      mint.userData.headPivot.rotation.y = 0.18 + 0.1 * s(t * 3.4);
+
+      tiger.userData.armL.rotation.x = -1.55 + 0.22 * s(t * 9.0);
+      tiger.userData.armR.rotation.x = -1.4 + 0.22 * c(t * 9.0);
+      tiger.userData.headPivot.rotation.z = 0.06 * s(t * 14.0);
+      tiger.position.x = 1.95 + 0.03 * s(t * 24.0);
+
+      // ====== 3 CAMERA ANGLES (cutting every ~3s) ======
+      const hudShot = document.getElementById("hud-shot");
+      const hudText = document.getElementById("hud-text");
+
+      if (t < 3.0) {
+        // SHOT 1: Hero Close-up on Principal Steel's face & shoulders (bright morning sky behind)
+        const p = t / 3.0;
+        principal.visible = true;
+        boss.visible = false;
+        mint.visible = false;
+        tiger.visible = false;
+        principal.position.set(0, 0, 3.0);
+        principal.rotation.y = Math.PI; // facing -z toward camera
+        principal.userData.headPivot.rotation.x = 0.02;
+        camera.fov = 46;
+        camera.updateProjectionMatrix();
+        camera.position.set(0.65 - p * 0.4, 3.45 + p * 0.08, -1.95 + p * 0.35);
+        camera.lookAt(0, 3.35, 3.0);
+        hudShot.textContent = "SHOT 1 · CLOSE-UP ผอ.";
+        hudText.textContent = "ซวยแล้ว ผอ.สุ่มตรวจกระเป๋า!";
+      } else if (t < 6.2) {
+        // SHOT 2: Low-angle full-trio hero shot + school gate + building + trees + morning sky
+        const p = (t - 3.0) / 3.2;
+        principal.visible = false;
+        boss.visible = true;
+        mint.visible = true;
+        tiger.visible = true;
+        camera.fov = 52;
+        camera.updateProjectionMatrix();
+        camera.position.set(-0.6 + p * 1.2, 1.55 + p * 0.15, 7.6 - p * 0.6);
+        camera.lookAt(0, 2.7, -2.2);
+        hudShot.textContent = "SHOT 2 · LOW ANGLE แก๊งห้องบ๊วย";
+        hudText.textContent = "บอสดันแอบเอากล่องปริศนามาโรงเรียน";
+      } else {
+        // SHOT 3: Clean Over-the-Shoulder behind Principal Steel (left foreground) looking at ALL 3 kids
+        const p = (t - 6.2) / 3.8;
+        principal.visible = true;
+        boss.visible = true;
+        mint.visible = true;
+        tiger.visible = true;
+        principal.position.set(-2.55, 0, 3.2);
+        principal.rotation.y = Math.PI + 0.38;
+        camera.fov = 52;
+        camera.updateProjectionMatrix();
+        camera.position.set(-1.35 + p * 0.25, 3.7 - p * 0.08, 7.4 - p * 0.35);
+        camera.lookAt(-0.15, 2.35, -2.1);
+        hudShot.textContent = "SHOT 3 · OVER-THE-SHOULDER";
+        hudText.textContent = "ทั้งมิ้นท์ทั้งไทเกอร์ห้ามไม่ทัน!";
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    // Expose deterministic frame setter for snapshot capture
+    window.__setSceneTime = setTime;
+    const params = new URLSearchParams(window.location.search);
+    const initT = params.has("t") ? parseFloat(params.get("t")) : 1.2;
+    setTime(Number.isFinite(initT) ? initT : 1.2);
+  </script>
+</body>
+</html>

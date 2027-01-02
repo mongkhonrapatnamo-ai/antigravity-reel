@@ -1,0 +1,15 @@
+{
+  "voice": "th-TH-NiwatNeural",
+  "text": "ซวยแล้ว ผอ.สุ่มตรวจกระเป๋า! บอสดันแอบเอากล่องปริศนามาโรงเรียน ทั้งมิ้นท์ทั้งไทเกอร์ห้ามไม่ทัน",
+  "file": "assets/audio/vo_v2_10s.mp3",
+  "duration": 6.36,
+  "rate": "+0%",
+  "silences": [
+    "[silencedetect @ 0x55ba165ce340] silence_start: 0",
+    "[silencedetect @ 0x55ba165ce340] silence_end: 0.196292 | silence_duration: 0.196292",
+    "[silencedetect @ 0x55ba165ce340] silence_start: 1.80429",
+    "[silencedetect @ 0x55ba165ce340] silence_end: 2.03408 | silence_duration: 0.229792",
+    "[silencedetect @ 0x55ba165ce340] silence_start: 5.43558",
+    "[silencedetect @ 0x55ba165ce340] silence_end: 6.36 | silence_duration: 0.924417"
+  ]
+}
